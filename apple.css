@@ -251,7 +251,7 @@ body {
   transform: none;
   width: 100%;
   max-width: none;
-  height: 60px;
+  height: 72px;
   padding: 0 max(var(--wrap-pad), calc((100% - 1440px) / 2 + var(--wrap-pad)));
   justify-content: space-between;
   gap: 8px;
@@ -280,7 +280,7 @@ html.is-scrolled .header::after { opacity: 1; }
 
 .header-logo { padding: 0; margin-right: 0; }
 .header-logo img,
-.header.is-bottom .logo-full { height: 32px !important; filter: none; opacity: 1; }
+.header.is-bottom .logo-full { height: 44px !important; filter: none; opacity: 1; }
 [data-theme="dark"] .header-logo img,
 [data-theme="dark"] .header.is-bottom .logo-full { filter: invert(1); }
 .header-section-name { display: none; }
@@ -350,7 +350,7 @@ html.is-scrolled .header::after { opacity: 1; }
 
 /* Menu: a material sheet that grows out of the menu button (top right) */
 .menu-overlay:not(#\#) {
-  top: 68px; bottom: auto; left: auto; right: 12px;
+  top: 80px; bottom: auto; left: auto; right: 12px;
   width: min(380px, calc(100vw - 24px));
   max-width: none;
   padding: 1.4rem 1.6rem 0;
@@ -720,9 +720,9 @@ footer img { filter: none !important; height: 28px !important; margin-bottom: 14
 
 /* ── 12. Small screens ─────────────────────────────────────── */
 @media (max-width: 768px) {
-  .header:not(#\#) { height: 54px; }
-  .header-logo img { height: 26px !important; }
-  .menu-overlay:not(#\#) { top: 62px; }
+  .header:not(#\#) { height: 60px; }
+  .header-logo img { height: 32px !important; }
+  .menu-overlay:not(#\#) { top: 68px; }
   .build3d--hero .build3d-title, .lp-hero h1 { font-size: clamp(38px, 10.5vw, 52px); }
   .section-title, .banner-title, .lp-cta h2 { font-size: clamp(32px, 9vw, 44px); }
   .svc-body { padding: 22px 22px 26px; }
