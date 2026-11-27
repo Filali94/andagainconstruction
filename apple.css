@@ -241,13 +241,18 @@ body {
 }
 
 /* ── 5. Navigation — a thin translucent material, content scrolls under ── */
+/* Same side margins as the page content (.wrap), so the logo lines up with the headlines */
+:root { --wrap-pad: 6rem; }
+@media (max-width: 1024px) { :root { --wrap-pad: 2.5rem; } }
+@media (max-width: 480px)  { :root { --wrap-pad: 1rem; } }
+
 .header:not(#\#) {
   top: 0; bottom: auto; left: 0; right: 0;
   transform: none;
   width: 100%;
   max-width: none;
   height: 52px;
-  padding: 0 clamp(16px, 4vw, 44px);
+  padding: 0 max(var(--wrap-pad), calc((100% - 1440px) / 2 + var(--wrap-pad)));
   justify-content: space-between;
   gap: 8px;
   border-radius: 0;
@@ -281,17 +286,25 @@ html.is-scrolled .header::after { opacity: 1; }
 .header-section-name { display: none; }
 
 .header nav { flex: 1; display: flex; justify-content: center; }
+.header-nav { gap: 2px; }
 .header-nav a {
   font-size: 13px;
   font-weight: 400;
-  padding: 8px 12px;
-  opacity: .8;
+  padding: 7px 12px;
+  opacity: 1;
   border-radius: 8px;
-  color: var(--dark);
-  transition: opacity .2s var(--ease-apple);
+  color: color-mix(in srgb, var(--dark) 80%, transparent);
+  transition: background-color .12s var(--ease-apple), color .12s var(--ease-apple), transform .1s ease-out;
 }
-.header-nav a:hover { opacity: 1; background: none; }
-.header-nav a[aria-current="page"] { opacity: 1; text-decoration: none; font-weight: 600; }
+/* Hover: a dark rounded square behind the label, like a macOS menu highlight */
+.header-nav a:hover,
+.header-nav a:focus-visible { background: #1D1D1F; color: #fff; }
+.header-nav a:active { background: #000; color: #fff; transform: scale(.97); transition-duration: .1s; }
+.header-nav a[aria-current="page"] { color: var(--dark); text-decoration: none; font-weight: 600; }
+.header-nav a[aria-current="page"]:hover { color: #fff; }
+[data-theme="dark"] .header-nav a:hover,
+[data-theme="dark"] .header-nav a:focus-visible,
+[data-theme="dark"] .header-nav a:active { background: #F5F5F7; color: #1D1D1F; }
 
 .header-cta {
   font-size: 13px;
@@ -307,15 +320,20 @@ html.is-scrolled .header::after { opacity: 1; }
 .header-cta svg, .header-cta .ic { display: none; }
 
 .header-actions { padding: 0; gap: 2px; }
-.btn-icon { width: 36px; height: 36px; opacity: .75; color: var(--dark); }
-.btn-icon:hover { opacity: 1; background: color-mix(in srgb, var(--dark) 6%, transparent); }
+.btn-icon { width: 34px; height: 34px; opacity: .8; color: var(--dark); border-radius: 8px; transition: background-color .12s var(--ease-apple), color .12s var(--ease-apple), transform .1s ease-out; }
 .lang-btn {
   font-family: var(--sans) !important;
   font-size: 12px !important;
   font-weight: 500;
   letter-spacing: 0 !important;
-  height: 36px !important;
+  height: 34px !important;
+  border-radius: 8px !important;
 }
+/* The small header buttons get the same dark square on hover */
+.header-actions .btn-icon:not(.burger):hover,
+.header-actions .btn-icon:not(.burger):focus-visible { opacity: 1 !important; background: #1D1D1F; color: #fff !important; }
+[data-theme="dark"] .header-actions .btn-icon:not(.burger):hover,
+[data-theme="dark"] .header-actions .btn-icon:not(.burger):focus-visible { background: #F5F5F7; color: #1D1D1F !important; }
 .burger span,
 .header.is-bottom .burger span { background: var(--dark) !important; }
 
@@ -702,7 +720,7 @@ footer img { filter: none !important; height: 28px !important; margin-bottom: 14
 
 /* ── 12. Small screens ─────────────────────────────────────── */
 @media (max-width: 768px) {
-  .header:not(#\#) { height: 48px; padding: 0 14px; }
+  .header:not(#\#) { height: 48px; }
   .build3d--hero .build3d-title, .lp-hero h1 { font-size: clamp(38px, 10.5vw, 52px); }
   .section-title, .banner-title, .lp-cta h2 { font-size: clamp(32px, 9vw, 44px); }
   .svc-body { padding: 22px 22px 26px; }
