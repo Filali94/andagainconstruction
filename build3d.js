@@ -123,16 +123,16 @@ function createScene(THREE, canvas, onChange, opts = {}) {
   const lookTarget = new THREE.Vector3();
 
   /* ── Palette (follows the site's light/dark theme) ── */
-  const pal = { bg: C('#F3F1EB'), ground: C('#E9E4D9'), ink: C('#1A1712'), grid: C('#B9B1A0') };
+  const pal = { bg: C('#FFFFFF'), ground: C('#EEEEF0'), ink: C('#1D1D1F'), grid: C('#C7C7CC') };
   const duskBg = C('#1E222A');
   const duskGround = C('#3A3E46');
   function readPalette() {
     const dark = document.documentElement.getAttribute('data-theme') === 'dark';
     const cream = getComputedStyle(document.documentElement).getPropertyValue('--cream').trim();
-    pal.bg.set(cream || (dark ? '#14120E' : '#F3F1EB'));
-    pal.ground.set(dark ? '#1F1C17' : '#E9E4D9');
-    pal.ink.set(dark ? '#E9E3D6' : '#1A1712');
-    pal.grid.set(dark ? '#5D5749' : '#B9B1A0');
+    pal.bg.set(cream || (dark ? '#000000' : '#FFFFFF'));
+    pal.ground.set(dark ? '#1C1C1E' : '#EEEEF0');
+    pal.ink.set(dark ? '#F5F5F7' : '#1D1D1F');
+    pal.grid.set(dark ? '#48484A' : '#C7C7CC');
     inkMat.color.copy(pal.ink);
     plotMat.color.copy(pal.ink);
     gridMat.color.copy(pal.grid);
@@ -143,7 +143,7 @@ function createScene(THREE, canvas, onChange, opts = {}) {
   scene.fog = new THREE.Fog(pal.bg.clone(), 150, 360);
 
   /* ── Light ── */
-  const hemi = new THREE.HemisphereLight(0xffffff, 0xd9d2c3, 1.7);
+  const hemi = new THREE.HemisphereLight(0xffffff, 0xd2d2d7, 1.7);
   scene.add(hemi);
   const sun = new THREE.DirectionalLight(0xffffff, 2.4);
   sun.castShadow = true;

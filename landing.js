@@ -85,14 +85,8 @@ document.addEventListener('DOMContentLoaded', function () {
     const docH = document.documentElement.scrollHeight - window.innerHeight;
     if (progressBar && docH > 0) progressBar.style.width = (window.scrollY / docH * 100) + '%';
 
-    if (header) {
-      if (window.scrollY > 100) {
-        if (window.scrollY > lastScrollY + 5) header.classList.add('is-bottom');
-        else if (window.scrollY < lastScrollY - 5) header.classList.remove('is-bottom');
-      } else {
-        header.classList.remove('is-bottom');
-      }
-    }
+    // The nav stays at the top; once content is under it, show the soft scroll-edge shade
+    document.documentElement.classList.toggle('is-scrolled', window.scrollY > 4);
     lastScrollY = window.scrollY;
 
     // Parallax suave del hero
